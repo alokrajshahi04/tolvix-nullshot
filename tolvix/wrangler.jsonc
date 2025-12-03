@@ -1,0 +1,44 @@
+/**
+ * For more details on how to configure Wrangler, refer to:
+ * https://developers.cloudflare.com/workers/wrangler/configuration/
+ */
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tolvix",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-06-01",
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": [
+        "SimplePromptAgent"
+      ]
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "AGENT",
+        "class_name": "SimplePromptAgent"
+      }
+    ]
+  },
+  "observability": {
+    "enabled": true
+  },
+  "vars": {
+    // Default to Google Gemini as requested
+    "AI_PROVIDER": "google",
+    "MODEL_ID": "gemini-1.5-pro-latest"
+    // GITHUB_TOKEN should be set in .dev.vars or via dashboard secrets
+  },
+  "services": [
+    {
+      "binding": "MCP_SERVICE",
+      "service": "mcp"
+    }
+  ],
+  "compatibility_flags": [
+    "nodejs_compat"
+  ]
+}
